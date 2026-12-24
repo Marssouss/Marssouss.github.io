@@ -58,7 +58,7 @@ const lire=async(u,f)=>{const r=await fetch(u);if(!r.ok)throw Error('reseau');co
 const barre=x=>$('#att b').style.width=Math.round(x*100)+'%';
 const voir=(id,m)=>{document.querySelectorAll('.carte').forEach(c=>c.classList.toggle('o',c.id==id));$('#att').classList.toggle('o',!id);document.body.classList.toggle('f',!!id);if(id){const e=$('#'+id+' .e');if(e)e.textContent=m||'';if(matchMedia('(pointer:fine)').matches)$('#'+id+' input')?.focus()}};
 const panne=(t,m,f)=>{$('#pa_t').textContent=t;$('#pa_s').textContent=m;$('#pa_b').textContent=f[0];$('#pa_b').onclick=f[1];voir('f_pa')};
-const gz='DecompressionStream'in window;let paquet=null;const charger=()=>paquet??=lire(gz?'arbre.bin':'arbre-secours.bin',x=>barre(.1+x*.75)).catch(e=>{paquet=null;throw e});
+const gz='DecompressionStream'in window;let paquet=null;const charger=()=>paquet??=lire((gz?'arbre.bin':'arbre-secours.bin')+'?v=29f114eb',x=>barre(.1+x*.75)).catch(e=>{paquet=null;throw e});
 async function ouvrir(cle,etat,neuf){
  voir('');barre(.1);let html,k=cle;
  try{const b=await charger(),dec=async b=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12));let d;
